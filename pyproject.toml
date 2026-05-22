@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "job-filter-check-backend"
+version = "0.0.1"
+description = "FastAPI backend for the Job Filter Check Chrome extension. Owns comparison logic, LLM extraction, and site-extractor post-processing."
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "The Wedding Company Engineering" }]
+dependencies = [
+    "fastapi>=0.115,<0.120",
+    "uvicorn[standard]>=0.32,<0.34",
+    "pydantic>=2.9,<3.0",
+    "pydantic-settings>=2.5,<3.0",
+    "python-dateutil>=2.9,<3.0",
+    "google-genai>=0.3,<2.0",
+    "google-auth>=2.34,<3.0",
+    "httpx>=0.27,<0.28",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+    "pytest-asyncio>=0.24,<0.25",
+    "httpx>=0.27,<0.28",
+    "ruff>=0.7,<0.8",
+    "mypy>=1.13,<2.0",
+]
+
+[project.scripts]
+jfc-serve = "job_filter_check.cli:serve"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
